@@ -12,16 +12,16 @@ test "PasswordRequest::new creates correct instance with client_secret" {
     token_url, client_id, client_secret, username, password, scope,
   )
 
-  inspect(
+  debug_inspect(
     request.token_url,
     content=(
-      #|{value: "https://example.com/token"}
+      #|{ value: "https://example.com/token" }
     ),
   )
-  inspect(
+  debug_inspect(
     request.client_id,
     content=(
-      #|{value: "my-client-id"}
+      #|{ value: "my-client-id" }
     ),
   )
   inspect(
@@ -58,7 +58,7 @@ test "PasswordRequest::new creates correct instance without client_secret" {
     ),
   )
   inspect(request.username, content="user@example.com")
-  inspect(
+  debug_inspect(
     request.client_secret,
     content=(
       #|None
@@ -218,7 +218,7 @@ test "PasswordRequest::get_auth_header returns None when client_secret is not pr
   )
 
   let auth_header = request.get_auth_header()
-  inspect(
+  debug_inspect(
     auth_header,
     content=(
       #|None

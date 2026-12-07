@@ -2,6 +2,7 @@
 package "ryota0624/oauth2/providers/google"
 
 import {
+  "moonbitlang/core/debug",
   "ryota0624/oauth2",
   "ryota0624/oauth2/oidc",
 }
@@ -16,14 +17,14 @@ pub async fn verify_id_token(@oidc.IdToken, String, @oauth2.OAuth2HttpClient, St
 // Errors
 
 // Types and methods
+#derive(Eq, @debug.Debug)
 pub enum GoogleOAuth2Error {
   DiscoveryFailed(@oidc.DiscoveryError)
   JwksFailed(@oidc.JWKError)
   VerificationFailed(@oidc.VerificationError)
-} derive(Eq, Show)
+}
 pub fn GoogleOAuth2Error::message(Self) -> String
 
 // Type aliases
 
 // Traits
-

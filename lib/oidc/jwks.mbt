@@ -3,6 +3,7 @@
 ///|
 /// JsonWebKey represents a JSON Web Key (JWK)
 /// See: https://datatracker.ietf.org/doc/html/rfc7517
+#derive(Debug, Eq)
 pub struct JsonWebKey {
   // Standard JWK fields
   kty : String // Key Type (e.g., "RSA", "EC")
@@ -16,24 +17,26 @@ pub struct JsonWebKey {
   // crv : String?  // Curve (e.g., "P-256")
   // x : String?    // X coordinate
   // y : String?    // Y coordinate
-} derive(Show, Eq)
+}
 
 ///|
 /// JsonWebKeySet represents a set of JSON Web Keys
 /// See: https://datatracker.ietf.org/doc/html/rfc7517#section-5
+#derive(Debug, Eq)
 pub struct JsonWebKeySet {
   keys : Array[JsonWebKey] // Array of JSON Web Keys
-} derive(Show, Eq)
+}
 
 ///|
 /// JWKError represents errors that occur during JWK/JWKS parsing
+#derive(Debug, Eq)
 pub enum JWKError {
   InvalidJson(String) // JSON parsing failed
   InvalidStructure(String) // Structure validation failed (e.g., not an object, missing required fields)
   InvalidFieldType(String) // Field has wrong type
   MissingRequiredField(String) // Required field is missing
   NoValidKeys // No valid JWKs found in JWKS
-} derive(Show, Eq)
+}
 
 ///|
 /// Convert JWKError to string message
@@ -71,7 +74,7 @@ pub async fn fetch_jwks(
   http_client : @oauth2.OAuth2HttpClient,
 ) -> Result[JsonWebKeySet, JWKError] {
   // Set up headers
-  let headers : @oauth2.HttpHeaders = {}
+  let headers : @oauth2.HttpHeaders = Map([])
   headers["Accept"] = "application/json"
   headers["User-Agent"] = "moonbit-oauth2/0.1.2"
 
@@ -176,7 +179,7 @@ fn parse_jwks(json_str : String) -> Result[JsonWebKeySet, JWKError] {
       }
 
       // Successfully parsed JWK
-      Some({ kty, use_, kid, alg, n, e })
+      Some({ kty, use_, kid, alg, n, e, })
     }
 
     match parse_result {

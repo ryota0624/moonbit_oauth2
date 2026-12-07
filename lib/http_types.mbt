@@ -3,12 +3,13 @@
 ///|
 /// HttpMethod represents HTTP request methods
 /// Note: GET, POST, PUT, DELETE variants are defined for future use
+#derive(Debug, Eq)
 pub(all) enum HttpMethod {
   GET
   POST
   PUT
   DELETE
-} derive(Show, Eq)
+}
 
 ///|
 /// Convert HttpMethod to string
@@ -27,12 +28,13 @@ pub type HttpHeaders = Map[String, String]
 
 ///|
 /// HttpRequest represents an HTTP request
+#derive(Debug)
 pub struct HttpRequest {
   url : String
   http_method : HttpMethod
   headers : HttpHeaders
   body : String
-} derive(Show)
+}
 
 ///|
 /// Create a new HttpRequest
@@ -42,25 +44,26 @@ pub fn HttpRequest::new(
   headers : HttpHeaders,
   body : String,
 ) -> HttpRequest {
-  { url, http_method, headers, body }
+  { url, http_method, headers, body, }
 }
 
 ///|
 /// HttpResponse represents an HTTP response
+#derive(Debug)
 pub struct HttpResponse {
-  status_code : Int
+  status_code : Int32
   headers : HttpHeaders
   body : String
-} derive(Show)
+}
 
 ///|
 /// Create a new HttpResponse
 pub fn HttpResponse::new(
-  status_code : Int,
+  status_code : Int32,
   headers : HttpHeaders,
   body : String,
 ) -> HttpResponse {
-  { status_code, headers, body }
+  { status_code, headers, body, }
 }
 
 ///|

@@ -2,6 +2,7 @@
 package "ryota0624/oauth2/oidc"
 
 import {
+  "moonbitlang/core/debug",
   "ryota0624/oauth2",
 }
 
@@ -19,6 +20,7 @@ pub fn parse_userinfo(String) -> Result[UserInfo, UserInfoError]
 // Errors
 
 // Types and methods
+#derive(@debug.Debug)
 pub struct DiscoveryDocument {
   issuer : String
   authorization_endpoint : String
@@ -30,7 +32,7 @@ pub struct DiscoveryDocument {
   revocation_endpoint : String?
   introspection_endpoint : String?
   code_challenge_methods_supported : Array[String]?
-} derive(Show)
+}
 pub fn DiscoveryDocument::authorization_endpoint(Self) -> String
 pub fn DiscoveryDocument::authorization_url(Self) -> @oauth2.AuthUrl
 pub fn DiscoveryDocument::issuer(Self) -> String
@@ -42,20 +44,22 @@ pub fn DiscoveryDocument::token_url(Self) -> @oauth2.TokenUrl
 pub fn DiscoveryDocument::userinfo_endpoint(Self) -> String?
 pub fn DiscoveryDocument::userinfo_url(Self) -> UserInfoUrl?
 
+#derive(Eq, @debug.Debug)
 pub enum DiscoveryError {
   InvalidJson(String)
   InvalidStructure(String)
   InvalidFieldType(String)
   MissingRequiredField(String)
-} derive(Eq, Show)
+}
 pub fn DiscoveryError::message(Self) -> String
 
+#derive(@debug.Debug)
 pub struct IdToken {
   raw : String
   header : JwtHeader
   payload : IdTokenClaims
   signature : String
-} derive(Show)
+}
 pub fn IdToken::audience(Self) -> String
 pub fn IdToken::claims(Self) -> IdTokenClaims
 pub fn IdToken::email(Self) -> String?
@@ -72,6 +76,7 @@ pub fn IdToken::verify(Self, JsonWebKeySet, String, String, Int64, String?) -> R
 pub fn IdToken::verify_claims(Self, String, String, Int64, String?) -> Result[Unit, VerificationError]
 pub fn IdToken::verify_signature(Self, JsonWebKeySet) -> Result[Unit, VerificationError]
 
+#derive(@debug.Debug)
 pub struct IdTokenClaims {
   iss : String
   sub : String
@@ -87,8 +92,9 @@ pub struct IdTokenClaims {
   email_verified : Bool?
   picture : String?
   locale : String?
-} derive(Show)
+}
 
+#derive(Eq, @debug.Debug)
 pub enum IdTokenError {
   InvalidFormat(String)
   Base64DecodeError(String)
@@ -97,18 +103,20 @@ pub enum IdTokenError {
   InvalidFieldType(String)
   MissingRequiredField(String)
   MissingIdToken
-} derive(Eq, Show)
+}
 pub fn IdTokenError::message(Self) -> String
 
+#derive(Eq, @debug.Debug)
 pub enum JWKError {
   InvalidJson(String)
   InvalidStructure(String)
   InvalidFieldType(String)
   MissingRequiredField(String)
   NoValidKeys
-} derive(Eq, Show)
+}
 pub fn JWKError::message(Self) -> String
 
+#derive(Eq, @debug.Debug)
 pub struct JsonWebKey {
   kty : String
   use_ : String?
@@ -116,7 +124,7 @@ pub struct JsonWebKey {
   alg : String?
   n : String?
   e : String?
-} derive(Eq, Show)
+}
 pub fn JsonWebKey::alg(Self) -> String?
 pub fn JsonWebKey::is_ec(Self) -> Bool
 pub fn JsonWebKey::is_rsa(Self) -> Bool
@@ -126,19 +134,22 @@ pub fn JsonWebKey::rsa_exponent(Self) -> String?
 pub fn JsonWebKey::rsa_modulus(Self) -> String?
 pub fn JsonWebKey::use_(Self) -> String?
 
+#derive(Eq, @debug.Debug)
 pub struct JsonWebKeySet {
   keys : Array[JsonWebKey]
-} derive(Eq, Show)
+}
 pub fn JsonWebKeySet::find_by_kid(Self, String) -> JsonWebKey?
 pub fn JsonWebKeySet::find_rsa_key_by_kid(Self, String) -> JsonWebKey?
 pub fn JsonWebKeySet::get_all_keys(Self) -> Array[JsonWebKey]
 
+#derive(Eq, @debug.Debug)
 pub struct JwtHeader {
   alg : String
   typ : String
   kid : String?
-} derive(Eq, Show)
+}
 
+#derive(@debug.Debug)
 pub struct UserInfo {
   sub : String
   name : String?
@@ -150,7 +161,7 @@ pub struct UserInfo {
   profile : String?
   locale : String?
   updated_at : Int64?
-} derive(Show)
+}
 pub fn UserInfo::email(Self) -> String?
 pub fn UserInfo::email_verified(Self) -> Bool?
 pub fn UserInfo::family_name(Self) -> String?
@@ -162,27 +173,31 @@ pub fn UserInfo::profile(Self) -> String?
 pub fn UserInfo::subject(Self) -> String
 pub fn UserInfo::updated_at(Self) -> Int64?
 
+#derive(Eq, @debug.Debug)
 pub enum UserInfoError {
   HttpError(@oauth2.OAuth2Error)
   InvalidJson(String)
   InvalidStructure(String)
   MissingRequiredField(String)
-} derive(Eq, Show)
+}
 pub fn UserInfoError::message(Self) -> String
 
+#derive(@debug.Debug)
 pub struct UserInfoRequest {
   userinfo_url : UserInfoUrl
   access_token : @oauth2.AccessToken
-} derive(Show)
+}
 pub async fn UserInfoRequest::execute(Self, @oauth2.OAuth2HttpClient) -> Result[UserInfo, UserInfoError]
 pub fn UserInfoRequest::new(UserInfoUrl, @oauth2.AccessToken) -> Self
 
+#derive(Eq, @debug.Debug)
 pub struct UserInfoUrl {
   url : String
-} derive(Eq, Show)
+}
 pub fn UserInfoUrl::new(String) -> Self
 pub fn UserInfoUrl::to_string(Self) -> String
 
+#derive(Eq, @debug.Debug)
 pub enum VerificationError {
   TokenExpired(Int64, Int64)
   InvalidAudience(String, String)
@@ -190,10 +205,9 @@ pub enum VerificationError {
   InvalidNonce(String, String)
   MissingNonce
   SignatureVerificationNotImplemented
-} derive(Eq, Show)
+}
 pub fn VerificationError::message(Self) -> String
 
 // Type aliases
 
 // Traits
-

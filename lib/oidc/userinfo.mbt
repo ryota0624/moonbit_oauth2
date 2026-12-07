@@ -2,12 +2,13 @@
 
 ///|
 /// UserInfoError represents errors that occur during UserInfo operations
+#derive(Debug, Eq)
 pub enum UserInfoError {
   HttpError(@oauth2.OAuth2Error) // HTTP/Network error
   InvalidJson(String) // JSON parsing failed
   InvalidStructure(String) // Invalid structure
   MissingRequiredField(String) // Required field missing
-} derive(Show, Eq)
+}
 
 ///|
 /// Convert UserInfoError to string message
@@ -22,6 +23,7 @@ pub fn UserInfoError::message(self : UserInfoError) -> String {
 
 ///|
 /// UserInfo represents user information from the UserInfo Endpoint
+#derive(Debug)
 pub struct UserInfo {
   sub : String // Required: User ID (must match ID Token's sub)
   name : String?
@@ -33,13 +35,14 @@ pub struct UserInfo {
   profile : String?
   locale : String?
   updated_at : Int64?
-} derive(Show)
+}
 
 ///|
 /// UserInfo Endpoint URL
+#derive(Debug, Eq)
 pub struct UserInfoUrl {
   url : String
-} derive(Show, Eq)
+}
 
 ///|
 /// Create a new UserInfoUrl
@@ -55,10 +58,11 @@ pub fn UserInfoUrl::to_string(self : UserInfoUrl) -> String {
 
 ///|
 /// UserInfo Request
+#derive(Debug)
 pub struct UserInfoRequest {
   userinfo_url : UserInfoUrl
   access_token : @oauth2.AccessToken
-} derive(Show)
+}
 
 ///|
 /// Create a new UserInfoRequest
@@ -66,7 +70,7 @@ pub fn UserInfoRequest::new(
   userinfo_url : UserInfoUrl,
   access_token : @oauth2.AccessToken,
 ) -> UserInfoRequest {
-  { userinfo_url, access_token }
+  { userinfo_url, access_token, }
 }
 
 ///|
@@ -77,7 +81,7 @@ pub async fn UserInfoRequest::execute(
   http_client : @oauth2.OAuth2HttpClient,
 ) -> Result[UserInfo, UserInfoError] {
   // Set up headers with Bearer token
-  let headers : @oauth2.HttpHeaders = {}
+  let headers : @oauth2.HttpHeaders = Map([])
   headers["Authorization"] = "Bearer \{self.access_token.to_string()}"
   headers["Accept"] = "application/json"
 

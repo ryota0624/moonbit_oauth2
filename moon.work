@@ -1,0 +1,6 @@
+members = [
+  ".",
+  "./cmd/google_discovery_example",
+  "./cmd/keycloak_test",
+  "./examples/google",
+]

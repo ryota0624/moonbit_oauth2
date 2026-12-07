@@ -2,6 +2,7 @@
 
 ///|
 /// OAuth2Error represents errors that can occur during OAuth2 flow
+#derive(Debug, Eq)
 pub enum OAuth2Error {
   /// Invalid request error (RFC 6749 Section 5.2)
   InvalidRequest(String)
@@ -27,7 +28,12 @@ pub enum OAuth2Error {
   HttpError(String)
   /// JSON parse error
   ParseError(String)
-} derive(Show, Eq)
+}
+
+///|
+pub impl Show for OAuth2Error with fn output(self, logger) {
+  logger.write_string(self.message())
+}
 
 ///|
 /// Create an OAuth2Error from error code and description

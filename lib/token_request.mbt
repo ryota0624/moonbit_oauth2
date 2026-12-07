@@ -3,6 +3,7 @@
 ///|
 /// TokenRequest represents an OAuth2 token request
 /// Used to exchange authorization code for access token
+#derive(Debug)
 pub struct TokenRequest {
   token_url : TokenUrl
   client_id : ClientId
@@ -11,7 +12,7 @@ pub struct TokenRequest {
   redirect_uri : RedirectUrl
   grant_type : String
   pkce_verifier : PkceCodeVerifier?
-} derive(Show)
+}
 
 ///|
 /// Create a new TokenRequest for authorization code grant
@@ -58,7 +59,7 @@ pub fn TokenRequest::new_with_pkce(
 /// Build the request body for token request
 /// Returns application/x-www-form-urlencoded format
 pub fn TokenRequest::build_request_body(self : TokenRequest) -> String {
-  let params : Map[String, String] = {}
+  let params : Map[String, String] = Map([])
 
   // grant_type (required)
   params["grant_type"] = self.grant_type
@@ -101,7 +102,7 @@ pub async fn TokenRequest::execute(
   let body = self.build_request_body()
 
   // Set up headers
-  let headers : HttpHeaders = {}
+  let headers : HttpHeaders = Map([])
   headers["Content-Type"] = "application/x-www-form-urlencoded"
   // Optional: Use Basic authentication
   // headers["Authorization"] = self.get_auth_header()
@@ -160,7 +161,7 @@ pub fn parse_token_response(
 
 ///|
 /// Extract integer value from JSON-like text
-fn extract_json_int_value(json : String, key : String) -> Int? {
+fn extract_json_int_value(json : String, key : String) -> Int32? {
   let parsed = @json.parse(json) catch { _ => return None }
 
   match parsed {

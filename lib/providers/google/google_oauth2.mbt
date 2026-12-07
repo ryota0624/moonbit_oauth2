@@ -5,11 +5,12 @@
 
 ///|
 /// GoogleOAuth2Error represents errors specific to Google OAuth2 operations
+#derive(Debug, Eq)
 pub enum GoogleOAuth2Error {
   DiscoveryFailed(@oidc.DiscoveryError) // Failed to fetch or parse discovery document
   JwksFailed(@oidc.JWKError) // Failed to fetch or parse JWKS
   VerificationFailed(@oidc.VerificationError) // ID Token verification failed
-} derive(Show, Eq)
+}
 
 ///|
 /// Convert GoogleOAuth2Error to string message

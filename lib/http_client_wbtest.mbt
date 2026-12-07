@@ -1,7 +1,7 @@
 ///|
 /// Tests for HTTP Client
 test "build_form_urlencoded_body with single parameter" {
-  let params : Map[String, String] = {}
+  let params : Map[String, String] = Map([])
   params["grant_type"] = "authorization_code"
 
   let body = build_form_urlencoded_body(params)
@@ -10,7 +10,7 @@ test "build_form_urlencoded_body with single parameter" {
 
 ///|
 test "build_form_urlencoded_body with multiple parameters" {
-  let params : Map[String, String] = {}
+  let params : Map[String, String] = Map([])
   params["grant_type"] = "authorization_code"
   params["code"] = "test_code"
   params["redirect_uri"] = "https://example.com/callback"
@@ -288,7 +288,7 @@ test "OAuth2HttpClientConfig::with_base_delay_ms updates base_delay_ms" {
 
 ///|
 test "OAuth2HttpClientConfig::with_custom_headers updates custom_headers" {
-  let headers : HttpHeaders = {}
+  let headers : HttpHeaders = Map([])
   headers["X-Custom-Header"] = "value"
 
   let config = OAuth2HttpClientConfig::builder().with_custom_headers(headers)
@@ -318,7 +318,7 @@ test "OAuth2HttpClientConfig::with_debug updates debug" {
 
 ///|
 test "OAuth2HttpClientConfig builder chain" {
-  let headers : HttpHeaders = {}
+  let headers : HttpHeaders = Map([])
   headers["Authorization"] = "Bearer token"
 
   let config = OAuth2HttpClientConfig::builder()
@@ -375,7 +375,7 @@ test "OAuth2HttpClient::new_with_debug creates client with debug enabled" {
 ///|
 /// Tests for merge_headers
 test "merge_headers with no custom headers" {
-  let base : HttpHeaders = {}
+  let base : HttpHeaders = Map([])
   base["Content-Type"] = "application/json"
 
   let result = merge_headers(base, None, None)
@@ -386,10 +386,10 @@ test "merge_headers with no custom headers" {
 
 ///|
 test "merge_headers with custom headers" {
-  let base : HttpHeaders = {}
+  let base : HttpHeaders = Map([])
   base["Content-Type"] = "application/json"
 
-  let custom : HttpHeaders = {}
+  let custom : HttpHeaders = Map([])
   custom["X-Custom-Header"] = "custom-value"
 
   let result = merge_headers(base, Some(custom), None)
@@ -401,7 +401,7 @@ test "merge_headers with custom headers" {
 
 ///|
 test "merge_headers with user agent" {
-  let base : HttpHeaders = {}
+  let base : HttpHeaders = Map([])
   base["Content-Type"] = "application/json"
 
   let result = merge_headers(base, None, Some("MyApp/1.0"))
@@ -413,10 +413,10 @@ test "merge_headers with user agent" {
 
 ///|
 test "merge_headers base headers override custom headers" {
-  let base : HttpHeaders = {}
+  let base : HttpHeaders = Map([])
   base["X-Header"] = "base-value"
 
-  let custom : HttpHeaders = {}
+  let custom : HttpHeaders = Map([])
   custom["X-Header"] = "custom-value"
 
   let result = merge_headers(base, Some(custom), None)
@@ -428,7 +428,7 @@ test "merge_headers base headers override custom headers" {
 
 ///|
 test "merge_headers base headers override user agent" {
-  let base : HttpHeaders = {}
+  let base : HttpHeaders = Map([])
   base["User-Agent"] = "BaseApp/1.0"
 
   let result = merge_headers(base, None, Some("CustomApp/1.0"))
@@ -440,11 +440,11 @@ test "merge_headers base headers override user agent" {
 
 ///|
 test "merge_headers with all parameters" {
-  let base : HttpHeaders = {}
+  let base : HttpHeaders = Map([])
   base["Content-Type"] = "application/json"
   base["Authorization"] = "Bearer token"
 
-  let custom : HttpHeaders = {}
+  let custom : HttpHeaders = Map([])
   custom["X-Custom-Header"] = "custom-value"
   custom["X-Another-Header"] = "another-value"
 

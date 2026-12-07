@@ -28,9 +28,6 @@ jobs:
       - name: Update dependencies
         run: moon update
 
-      - name: Install dependencies
-        run: moon install
-
       - name: Run unit tests (Native)
         run: moon test --target native
 

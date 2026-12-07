@@ -23,23 +23,23 @@ struct Config {
 ///|
 /// Load configuration from environment variables
 fn Config::from_env() -> Result[Config, String] {
-  guard @sys.get_env_var("GOOGLE_CLIENT_ID") is Some(client_id) else {
+  guard @env.get_env_var("GOOGLE_CLIENT_ID") is Some(client_id) else {
     return Err(
       "GOOGLE_CLIENT_ID is not set. Please set it in your environment.",
     )
   }
 
-  guard @sys.get_env_var("GOOGLE_CLIENT_SECRET") is Some(client_secret) else {
+  guard @env.get_env_var("GOOGLE_CLIENT_SECRET") is Some(client_secret) else {
     return Err(
       "GOOGLE_CLIENT_SECRET is not set. Please set it in your environment.",
     )
   }
 
-  let redirect_uri = @sys.get_env_var("GOOGLE_REDIRECT_URI").unwrap_or(
+  let redirect_uri = @env.get_env_var("GOOGLE_REDIRECT_URI").unwrap_or(
     "http://localhost:3000/callback",
   )
 
-  Ok(Config::{ client_id, client_secret, redirect_uri })
+  Ok(Config::{ client_id, client_secret, redirect_uri, })
 }
 
 ///|
@@ -84,7 +84,7 @@ async fn main {
   println("📋 Configuration:")
   println("   Client ID: \{config.client_id}")
   let secret_preview = if config.client_secret.length() > 10 {
-    config.client_secret[0:10].to_string() + "..."
+    config.client_secret[0:10].to_owned() + "..."
   } else {
     "***"
   }
@@ -158,8 +158,7 @@ async fn main {
   println("")
 
   // Get authorization code from environment variable
-  guard @sys.get_env_var("AUTHORIZATION_CODE") is Some(authorization_code)
-  else {
+  guard @env.get_env_var("AUTHORIZATION_CODE") is Some(authorization_code) else {
     println("❌ AUTHORIZATION_CODE environment variable is not set")
     println("")
     println("💡 Set it and re-run:")
@@ -256,7 +255,7 @@ async fn main {
   let access_token_preview = {
     let token_str = token_response.access_token().to_string()
     if token_str.length() > 50 {
-      token_str[0:50].to_string() + "..."
+      token_str[0:50].to_owned() + "..."
     } else {
       token_str
     }

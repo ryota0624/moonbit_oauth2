@@ -10,16 +10,16 @@ test "ClientCredentialsRequest::new creates correct instance" {
     token_url, client_id, client_secret, scope,
   )
 
-  inspect(
+  debug_inspect(
     request.token_url,
     content=(
-      #|{value: "https://example.com/token"}
+      #|{ value: "https://example.com/token" }
     ),
   )
-  inspect(
+  debug_inspect(
     request.client_id,
     content=(
-      #|{value: "my-client-id"}
+      #|{ value: "my-client-id" }
     ),
   )
   inspect(
