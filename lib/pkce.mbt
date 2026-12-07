@@ -5,24 +5,27 @@
 ///|
 /// PKCE code_verifier
 /// A cryptographically random string between 43 and 128 characters
+#derive(Debug, Eq)
 pub struct PkceCodeVerifier {
   value : String
-} derive(Show, Eq)
+}
 
 ///|
 /// PKCE code_challenge
 /// Derived from code_verifier using S256 (SHA256) or Plain method
+#derive(Debug, Eq)
 pub struct PkceCodeChallenge {
   value : String
   challenge_method : PkceCodeChallengeMethod
-} derive(Show, Eq)
+}
 
 ///|
 /// PKCE code_challenge_method
+#derive(Debug, Eq)
 pub enum PkceCodeChallengeMethod {
   Plain // code_challenge = code_verifier
   S256 // code_challenge = BASE64URL(SHA256(code_verifier))
-} derive(Show, Eq)
+}
 
 ///|
 /// Create a new PkceCodeVerifier from an existing string
@@ -39,10 +42,10 @@ pub fn PkceCodeVerifier::new(value : String) -> PkceCodeVerifier {
 pub fn PkceCodeVerifier::new_random() -> PkceCodeVerifier {
   // Generate 43 random characters from unreserved character set
   // RFC 7636 recommends 43-128 characters, we use 43 (minimum)
-  let r = @random.Rand::new()
+  let r = @random.Rand()
   let unreserved_chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-._~"
   let char_count = unreserved_chars.length()
-  let result = StringBuilder::new()
+  let result = StringBuilder()
 
   for i = 0; i < 43; i = i + 1 {
     let idx = r
@@ -51,7 +54,7 @@ pub fn PkceCodeVerifier::new_random() -> PkceCodeVerifier {
     result.write_char(unreserved_chars[idx].unsafe_to_char())
   }
 
-  { value: result.to_string() }
+  { value: result.to_string(), }
 }
 
 ///|
@@ -82,7 +85,7 @@ pub fn PkceCodeChallenge::from_verifier_s256(
   let hash_bytes = hasher.finalize()
 
   // Convert FixedArray[Byte] to String for base64url encoding
-  let hash_string = StringBuilder::new()
+  let hash_string = StringBuilder()
   for i = 0; i < hash_bytes.length(); i = i + 1 {
     hash_string.write_char(hash_bytes[i].to_int().unsafe_to_char())
   }
@@ -90,7 +93,7 @@ pub fn PkceCodeChallenge::from_verifier_s256(
   // Base64URL encode the hash
   let challenge_value = base64url_encode(hash_string.to_string())
 
-  { value: challenge_value, challenge_method: S256 }
+  { value: challenge_value, challenge_method: S256, }
 }
 
 ///|
@@ -99,7 +102,7 @@ pub fn PkceCodeChallenge::from_verifier_s256(
 pub fn PkceCodeChallenge::from_verifier_plain(
   verifier : PkceCodeVerifier,
 ) -> PkceCodeChallenge {
-  { value: verifier.value, challenge_method: Plain }
+  { value: verifier.value, challenge_method: Plain, }
 }
 
 ///|

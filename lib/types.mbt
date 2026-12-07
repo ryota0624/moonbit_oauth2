@@ -2,9 +2,10 @@
 
 ///|
 /// ClientId represents the OAuth2 client identifier
+#derive(Debug, Eq)
 struct ClientId {
   value : String
-} derive(Show, Eq)
+}
 
 ///|
 /// Create a new ClientId
@@ -22,9 +23,10 @@ pub fn ClientId::to_string(self : ClientId) -> String {
 
 ///|
 /// ClientSecret represents the OAuth2 client secret
+#derive(Debug, Eq)
 struct ClientSecret {
   value : String
-} derive(Show, Eq)
+}
 
 ///|
 /// Create a new ClientSecret
@@ -42,9 +44,10 @@ pub fn ClientSecret::to_string(self : ClientSecret) -> String {
 
 ///|
 /// AuthUrl represents the authorization endpoint URL
+#derive(Debug, Eq)
 struct AuthUrl {
   value : String
-} derive(Show, Eq)
+}
 
 ///|
 /// Create a new AuthUrl
@@ -60,9 +63,10 @@ pub fn AuthUrl::to_string(self : AuthUrl) -> String {
 
 ///|
 /// TokenUrl represents the token endpoint URL
+#derive(Debug, Eq)
 struct TokenUrl {
   value : String
-} derive(Show, Eq)
+}
 
 ///|
 /// Create a new TokenUrl
@@ -78,9 +82,10 @@ pub fn TokenUrl::to_string(self : TokenUrl) -> String {
 
 ///|
 /// RedirectUrl represents the redirect URL for OAuth2 callback
+#derive(Debug, Eq)
 struct RedirectUrl {
   value : String
-} derive(Show, Eq)
+}
 
 ///|
 /// Create a new RedirectUrl
@@ -98,9 +103,10 @@ pub fn RedirectUrl::to_string(self : RedirectUrl) -> String {
 
 ///|
 /// Scope represents OAuth2 access scope
+#derive(Debug, Eq)
 struct Scope {
   value : String
-} derive(Show, Eq)
+}
 
 ///|
 /// Create a new Scope
@@ -148,9 +154,10 @@ pub fn Scope::phone() -> Scope {
 
 ///|
 /// AccessToken represents the OAuth2 access token
+#derive(Debug, Eq)
 struct AccessToken {
   value : String
-} derive(Show, Eq)
+}
 
 ///|
 /// Create a new AccessToken
@@ -166,9 +173,10 @@ pub fn AccessToken::to_string(self : AccessToken) -> String {
 
 ///|
 /// RefreshToken represents the OAuth2 refresh token
+#derive(Debug, Eq)
 struct RefreshToken {
   value : String
-} derive(Show, Eq)
+}
 
 ///|
 /// Create a new RefreshToken
@@ -186,9 +194,10 @@ pub fn RefreshToken::to_string(self : RefreshToken) -> String {
 
 ///|
 /// CsrfToken represents the state parameter for CSRF protection
+#derive(Debug, Eq)
 struct CsrfToken {
   value : String
-} derive(Show, Eq)
+}
 
 ///|
 /// Create a new CsrfToken
@@ -206,9 +215,10 @@ pub fn CsrfToken::to_string(self : CsrfToken) -> String {
 
 ///|
 /// Nonce represents the nonce parameter for OIDC replay attack protection
+#derive(Debug, Eq)
 struct Nonce {
   value : String
-} derive(Show, Eq)
+}
 
 ///|
 /// Create a new Nonce
@@ -226,26 +236,27 @@ pub fn Nonce::to_string(self : Nonce) -> String {
 
 ///|
 /// TokenResponse represents the response from the token endpoint
+#derive(Debug)
 pub struct TokenResponse {
   access_token : AccessToken
   token_type : String
-  expires_in : Int?
+  expires_in : Int32?
   refresh_token : RefreshToken?
   scope : String?
   id_token : String? // OIDC: ID Token (JWT string)
-} derive(Show)
+}
 
 ///|
 /// Create a new TokenResponse
 pub fn TokenResponse::new(
   access_token : AccessToken,
   token_type : String,
-  expires_in : Int?,
+  expires_in : Int32?,
   refresh_token : RefreshToken?,
   scope : String?,
   id_token : String?,
 ) -> TokenResponse {
-  { access_token, token_type, expires_in, refresh_token, scope, id_token }
+  { access_token, token_type, expires_in, refresh_token, scope, id_token, }
 }
 
 ///|
@@ -262,7 +273,7 @@ pub fn TokenResponse::token_type(self : TokenResponse) -> String {
 
 ///|
 /// Get the expiration time in seconds
-pub fn TokenResponse::expires_in(self : TokenResponse) -> Int? {
+pub fn TokenResponse::expires_in(self : TokenResponse) -> Int32? {
   self.expires_in
 }
 

@@ -3,13 +3,14 @@
 ///|
 /// ClientCredentialsRequest represents an OAuth2 client credentials request
 /// Used for machine-to-machine (M2M) authentication
+#derive(Debug)
 pub struct ClientCredentialsRequest {
   token_url : TokenUrl
   client_id : ClientId
   client_secret : ClientSecret
   scope : Array[Scope]
   grant_type : String
-} derive(Show)
+}
 
 ///|
 /// Create a new ClientCredentialsRequest
@@ -34,7 +35,7 @@ pub fn ClientCredentialsRequest::new(
 pub fn ClientCredentialsRequest::build_request_body(
   self : ClientCredentialsRequest,
 ) -> String {
-  let params : Map[String, String] = {}
+  let params : Map[String, String] = Map([])
 
   // grant_type (required)
   params["grant_type"] = self.grant_type
@@ -73,7 +74,7 @@ pub async fn ClientCredentialsRequest::execute(
   let body = self.build_request_body()
 
   // Set up headers
-  let headers : HttpHeaders = {}
+  let headers : HttpHeaders = Map([])
   headers["Content-Type"] = "application/x-www-form-urlencoded"
   // Optional: Use Basic authentication
   // headers["Authorization"] = self.get_auth_header()

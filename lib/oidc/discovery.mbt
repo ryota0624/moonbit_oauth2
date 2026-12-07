@@ -3,6 +3,7 @@
 ///|
 /// DiscoveryDocument represents OpenID Connect Discovery metadata
 /// See: https://openid.net/specs/openid-connect-discovery-1_0.html
+#derive(Debug)
 pub struct DiscoveryDocument {
   // Required fields (OpenID Connect Discovery)
   issuer : String // Issuer URL (e.g., "https://accounts.google.com")
@@ -17,16 +18,17 @@ pub struct DiscoveryDocument {
   revocation_endpoint : String? // Token revocation endpoint (optional)
   introspection_endpoint : String? // Token introspection endpoint (optional)
   code_challenge_methods_supported : Array[String]? // PKCE methods (optional)
-} derive(Show)
+}
 
 ///|
 /// DiscoveryError represents errors that occur during Discovery Document parsing
+#derive(Debug, Eq)
 pub enum DiscoveryError {
   InvalidJson(String) // JSON parsing failed
   InvalidStructure(String) // Structure validation failed
   InvalidFieldType(String) // Field has wrong type
   MissingRequiredField(String) // Required field is missing
-} derive(Show, Eq)
+}
 
 ///|
 /// Convert DiscoveryError to string message
@@ -67,7 +69,7 @@ pub async fn fetch_discovery_document(
   let discovery_url = "\{issuer_url}/.well-known/openid-configuration"
 
   // Set up headers
-  let headers : @oauth2.HttpHeaders = {}
+  let headers : @oauth2.HttpHeaders = Map([])
   headers["Accept"] = "application/json"
   headers["User-Agent"] = "moonbit-oauth2/0.1.2"
 

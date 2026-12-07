@@ -33,7 +33,7 @@ test "verify_claims succeeds with valid token" {
     locale: None,
   }
 
-  let header : JwtHeader = { alg: "RS256", typ: "JWT", kid: Some("test") }
+  let header : JwtHeader = { alg: "RS256", typ: "JWT", kid: Some("test"), }
 
   let token : IdToken = {
     raw: "header.payload.signature",
@@ -81,7 +81,7 @@ test "verify_claims fails with expired token" {
     locale: None,
   }
 
-  let header : JwtHeader = { alg: "RS256", typ: "JWT", kid: None }
+  let header : JwtHeader = { alg: "RS256", typ: "JWT", kid: None, }
 
   let token : IdToken = {
     raw: "header.payload.signature",
@@ -128,7 +128,7 @@ test "verify_claims fails with invalid audience" {
     locale: None,
   }
 
-  let header : JwtHeader = { alg: "RS256", typ: "JWT", kid: None }
+  let header : JwtHeader = { alg: "RS256", typ: "JWT", kid: None, }
 
   let token : IdToken = {
     raw: "header.payload.signature",
@@ -175,7 +175,7 @@ test "verify_claims fails with invalid issuer" {
     locale: None,
   }
 
-  let header : JwtHeader = { alg: "RS256", typ: "JWT", kid: None }
+  let header : JwtHeader = { alg: "RS256", typ: "JWT", kid: None, }
 
   let token : IdToken = {
     raw: "header.payload.signature",
@@ -222,7 +222,7 @@ test "verify_claims succeeds without nonce" {
     locale: None,
   }
 
-  let header : JwtHeader = { alg: "RS256", typ: "JWT", kid: None }
+  let header : JwtHeader = { alg: "RS256", typ: "JWT", kid: None, }
 
   let token : IdToken = {
     raw: "header.payload.signature",
@@ -268,7 +268,7 @@ test "verify_claims fails with mismatching nonce" {
     locale: None,
   }
 
-  let header : JwtHeader = { alg: "RS256", typ: "JWT", kid: None }
+  let header : JwtHeader = { alg: "RS256", typ: "JWT", kid: None, }
 
   let token : IdToken = {
     raw: "header.payload.signature",
@@ -315,7 +315,7 @@ test "verify_claims fails with missing nonce when expected" {
     locale: None,
   }
 
-  let header : JwtHeader = { alg: "RS256", typ: "JWT", kid: None }
+  let header : JwtHeader = { alg: "RS256", typ: "JWT", kid: None, }
 
   let token : IdToken = {
     raw: "header.payload.signature",
@@ -369,7 +369,7 @@ test "verify_signature returns not implemented error" {
     locale: None,
   }
 
-  let header : JwtHeader = { alg: "RS256", typ: "JWT", kid: Some("test") }
+  let header : JwtHeader = { alg: "RS256", typ: "JWT", kid: Some("test"), }
 
   let token : IdToken = {
     raw: "header.payload.signature",

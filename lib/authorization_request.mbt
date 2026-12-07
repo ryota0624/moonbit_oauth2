@@ -2,6 +2,7 @@
 
 ///|
 /// AuthorizationRequest represents an OAuth2 authorization request
+#derive(Debug)
 pub struct AuthorizationRequest {
   auth_url : AuthUrl
   client_id : ClientId
@@ -11,7 +12,7 @@ pub struct AuthorizationRequest {
   response_type : String
   pkce_challenge : PkceCodeChallenge?
   nonce : Nonce? // OIDC: nonce parameter for replay attack protection
-} derive(Show)
+}
 
 ///|
 /// Create a new AuthorizationRequest
@@ -80,17 +81,17 @@ pub fn AuthorizationRequest::with_nonce(
   self : AuthorizationRequest,
   nonce : Nonce,
 ) -> AuthorizationRequest {
-  { ..self, nonce: Some(nonce) }
+  { ..self, nonce: Some(nonce), }
 }
 
 ///|
 /// Generate a random suffix for state parameter
 /// Uses cryptographically secure random number generator (Chacha8 CSPRNG)
 fn generate_random_suffix() -> String {
-  let r = @random.Rand::new()
+  let r = @random.Rand()
   let chars = "abcdefghijklmnopqrstuvwxyz0123456789"
   let char_count = chars.length()
-  let result = StringBuilder::new()
+  let result = StringBuilder()
 
   for i = 0; i < 16; i = i + 1 {
     let idx = r

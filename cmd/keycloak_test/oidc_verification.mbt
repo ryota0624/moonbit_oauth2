@@ -134,7 +134,7 @@ async fn test_id_token_acquisition(config : OidcConfig) -> Unit {
 
           // ID Token のプレビュー表示
           let token_preview = if id_token_str.length() > 50 {
-            id_token_str[0:50].to_string() + "..."
+            id_token_str[0:50].to_owned() + "..."
           } else {
             id_token_str
           }
@@ -383,7 +383,7 @@ fn test_nonce_parameter(config : OidcConfig) -> Unit {
   // nonce を生成
   let nonce = @oauth2.generate_nonce()
   println("📋 生成された nonce:")
-  println("  \{nonce}")
+  println("  \{nonce.to_string()}")
   print_test_result("nonce 生成", true, "")
 
   // Authorization URL を構築（nonce 付き）
@@ -525,7 +525,7 @@ async fn run_oidc_verification() -> Unit {
   }
 
   let secret_preview = if config.client_secret.length() > 10 {
-    config.client_secret[0:10].to_string() + "..."
+    config.client_secret[0:10].to_owned() + "..."
   } else {
     "***"
   }

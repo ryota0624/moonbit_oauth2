@@ -2,23 +2,26 @@
 
 ///|
 /// IdToken represents an OpenID Connect ID Token (JWT format)
+#derive(Debug)
 pub struct IdToken {
   raw : String // Original JWT string
   header : JwtHeader
   payload : IdTokenClaims
   signature : String
-} derive(Show)
+}
 
 ///|
 /// JwtHeader represents the JWT header
+#derive(Debug, Eq)
 pub struct JwtHeader {
   alg : String // Signature algorithm (e.g., "RS256")
   typ : String // Token type (usually "JWT")
   kid : String? // Key ID (optional)
-} derive(Show, Eq)
+}
 
 ///|
 /// IdTokenClaims represents the standard OIDC claims in an ID Token
+#derive(Debug)
 pub struct IdTokenClaims {
   // Required claims
   iss : String // Issuer URL
@@ -39,10 +42,11 @@ pub struct IdTokenClaims {
   email_verified : Bool?
   picture : String?
   locale : String?
-} derive(Show)
+}
 
 ///|
 /// IdTokenError represents errors that occur during ID Token parsing
+#derive(Debug, Eq)
 pub enum IdTokenError {
   InvalidFormat(String) // JWT format validation failed
   Base64DecodeError(String) // Base64URL decoding failed
@@ -51,7 +55,7 @@ pub enum IdTokenError {
   InvalidFieldType(String) // Field has wrong type
   MissingRequiredField(String) // Required field is missing
   MissingIdToken // ID Token not present in response
-} derive(Show, Eq)
+}
 
 ///|
 /// Convert IdTokenError to string message
@@ -96,14 +100,14 @@ pub fn IdToken::parse(token_string : String) -> Result[IdToken, IdTokenError] {
     Err(e) => return Err(e)
   }
 
-  Ok({ raw: token_string, header, payload: claims, signature: signature_b64 })
+  Ok({ raw: token_string, header, payload: claims, signature: signature_b64, })
 }
 
 ///|
 /// Split JWT string into three parts (header, payload, signature)
 fn split_jwt(jwt : String) -> Result[(String, String, String), IdTokenError] {
   let parts_iter = jwt.split(".")
-  let parts = parts_iter.map(fn(sv) { sv.to_string() }).to_array()
+  let parts = parts_iter.map(fn(sv) { sv.to_owned() }).to_array()
 
   if parts.length() != 3 {
     return Err(InvalidFormat("expected 3 parts separated by '.'"))
@@ -129,12 +133,13 @@ fn base64url_decode(input : String) -> Result[String, IdTokenError] {
 
   // Decode using standard Base64
   let bytes = @base64.decode(padded) catch {
-    e => return Err(Base64DecodeError(e.to_string()))
+    InvalidChar(ch) =>
+      return Err(Base64DecodeError("Invalid base64 character: \{ch}"))
   }
 
   // Convert bytes to UTF-8 string using encoding library
   let decoder = @encoding.decoder(@encoding.Encoding::UTF8)
-  let result = decoder.decode_lossy(bytes.op_as_view())
+  let result = decoder.decode_lossy(bytes[:])
   Ok(result)
 }
 
@@ -166,7 +171,7 @@ fn parse_jwt_header(json_str : String) -> Result[JwtHeader, IdTokenError] {
     _ => None // None if missing or invalid type
   }
 
-  Ok({ alg, typ, kid })
+  Ok({ alg, typ, kid, })
 }
 
 ///|
@@ -352,6 +357,7 @@ pub fn IdToken::email(self : IdToken) -> String? {
 
 ///|
 /// VerificationError represents errors that occur during ID Token verification
+#derive(Debug, Eq)
 pub enum VerificationError {
   TokenExpired(Int64, Int64) // (exp, current_time)
   InvalidAudience(String, String) // (expected, actual)
@@ -359,7 +365,7 @@ pub enum VerificationError {
   InvalidNonce(String, String) // (expected, actual)
   MissingNonce // Expected nonce but token has none
   SignatureVerificationNotImplemented // RS256 signature verification not yet implemented
-} derive(Show, Eq)
+}
 
 ///|
 /// Convert VerificationError to string message

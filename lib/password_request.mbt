@@ -7,6 +7,7 @@
 ///
 /// PasswordRequest represents an OAuth2 password credentials request
 /// Used when the resource owner has a trust relationship with the client
+#derive(Debug)
 pub struct PasswordRequest {
   token_url : TokenUrl
   client_id : ClientId
@@ -15,7 +16,7 @@ pub struct PasswordRequest {
   password : String
   scope : Array[Scope]
   grant_type : String
-} derive(Show)
+}
 
 ///|
 /// Create a new PasswordRequest
@@ -43,7 +44,7 @@ pub fn PasswordRequest::new(
 /// Build the request body for password credentials request
 /// Returns application/x-www-form-urlencoded format
 pub fn PasswordRequest::build_request_body(self : PasswordRequest) -> String {
-  let params : Map[String, String] = {}
+  let params : Map[String, String] = Map([])
 
   // grant_type (required)
   params["grant_type"] = self.grant_type
@@ -94,7 +95,7 @@ pub async fn PasswordRequest::execute(
   let body = self.build_request_body()
 
   // Set up headers
-  let headers : HttpHeaders = {}
+  let headers : HttpHeaders = Map([])
   headers["Content-Type"] = "application/x-www-form-urlencoded"
   // Optional: Use Basic authentication if client_secret is provided
   // match self.get_auth_header() {

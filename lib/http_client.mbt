@@ -3,8 +3,8 @@
 ///|
 /// OAuth2HttpClientConfig holds configuration for OAuth2HttpClient
 pub struct OAuth2HttpClientConfig {
-  max_retries : Int // Maximum number of retries (default: 3)
-  base_delay_ms : Int // Base delay for exponential backoff in milliseconds (default: 1000)
+  max_retries : Int32 // Maximum number of retries (default: 3)
+  base_delay_ms : Int32 // Base delay for exponential backoff in milliseconds (default: 1000)
   custom_headers : HttpHeaders? // Custom headers to add to all requests
   user_agent : String? // User-Agent header
   debug : Bool // Debug output flag (default: false)
@@ -32,7 +32,7 @@ pub fn OAuth2HttpClientConfig::builder() -> OAuth2HttpClientConfig {
 /// Set max_retries for OAuth2HttpClientConfig
 pub fn OAuth2HttpClientConfig::with_max_retries(
   self : OAuth2HttpClientConfig,
-  max_retries : Int,
+  max_retries : Int32,
 ) -> OAuth2HttpClientConfig {
   { ..self, max_retries, }
 }
@@ -41,7 +41,7 @@ pub fn OAuth2HttpClientConfig::with_max_retries(
 /// Set base_delay_ms for OAuth2HttpClientConfig
 pub fn OAuth2HttpClientConfig::with_base_delay_ms(
   self : OAuth2HttpClientConfig,
-  base_delay_ms : Int,
+  base_delay_ms : Int32,
 ) -> OAuth2HttpClientConfig {
   { ..self, base_delay_ms, }
 }
@@ -52,7 +52,7 @@ pub fn OAuth2HttpClientConfig::with_custom_headers(
   self : OAuth2HttpClientConfig,
   custom_headers : HttpHeaders,
 ) -> OAuth2HttpClientConfig {
-  { ..self, custom_headers: Some(custom_headers) }
+  { ..self, custom_headers: Some(custom_headers), }
 }
 
 ///|
@@ -61,7 +61,7 @@ pub fn OAuth2HttpClientConfig::with_user_agent(
   self : OAuth2HttpClientConfig,
   user_agent : String,
 ) -> OAuth2HttpClientConfig {
-  { ..self, user_agent: Some(user_agent) }
+  { ..self, user_agent: Some(user_agent), }
 }
 
 ///|
@@ -82,7 +82,7 @@ pub struct OAuth2HttpClient {
 ///|
 /// Create a new OAuth2HttpClient with default configuration
 pub fn OAuth2HttpClient::new() -> OAuth2HttpClient {
-  { config: OAuth2HttpClientConfig::default() }
+  { config: OAuth2HttpClientConfig::default(), }
 }
 
 ///|
@@ -106,7 +106,7 @@ pub fn OAuth2HttpClient::new_with_debug(debug : Bool) -> OAuth2HttpClient {
 ///|
 /// Convert HttpHeaders to mizchi/x format
 fn convert_headers(headers : HttpHeaders) -> Map[String, String] {
-  let result : Map[String, String] = {}
+  let result : Map[String, String] = Map([])
   headers.each(fn(key, value) { result[key] = value })
   result
 }
@@ -120,7 +120,7 @@ fn merge_headers(
   custom : HttpHeaders?,
   user_agent : String?,
 ) -> HttpHeaders {
-  let result : HttpHeaders = {}
+  let result : HttpHeaders = Map([])
 
   // Apply custom headers first
   match custom {
@@ -144,13 +144,13 @@ fn merge_headers(
 /// Calculate exponential backoff delay in milliseconds
 /// Formula: base_delay_ms * (2 ^ retry_count)
 /// Examples: 1000ms -> 2000ms -> 4000ms -> 8000ms
-fn calculate_backoff(retry_count : Int, base_delay_ms : Int) -> Int {
+fn calculate_backoff(retry_count : Int32, base_delay_ms : Int32) -> Int32 {
   base_delay_ms * (1 << retry_count) // bit shift for 2^n
 }
 
 ///|
 /// Check if the HTTP response status code is retryable (5xx errors)
-fn is_retryable_status(status_code : Int) -> Bool {
+fn is_retryable_status(status_code : Int32) -> Bool {
   status_code >= 500 && status_code < 600
 }
 
@@ -170,7 +170,7 @@ pub fn build_form_urlencoded_body(params : Map[String, String]) -> String {
 /// URL encoding for form data (RFC 3986)
 /// Encodes special characters as %XX where XX is the hex value
 pub fn url_encode(s : String) -> String {
-  let result = StringBuilder::new()
+  let result = StringBuilder()
   for i = 0; i < s.length(); i = i + 1 {
     let ch = s[i]
     let code = ch.to_int()
@@ -194,11 +194,11 @@ pub fn url_encode(s : String) -> String {
 
 ///|
 /// Convert integer to 2-digit uppercase hex string
-pub fn int_to_hex(n : Int) -> String {
+pub fn int_to_hex(n : Int32) -> String {
   let hex_chars = "0123456789ABCDEF"
   let high = n / 16 % 16
   let low = n % 16
-  let result = StringBuilder::new()
+  let result = StringBuilder()
   result.write_char(hex_chars[high].unsafe_to_char())
   result.write_char(hex_chars[low].unsafe_to_char())
   result.to_string()
@@ -239,7 +239,7 @@ pub fn base64url_encode(s : String) -> String {
     end = end - 1
   }
   // Build result without padding
-  let result = StringBuilder::new()
+  let result = StringBuilder()
   for i = 0; i < end; i = i + 1 {
     result.write_char(encoded[i].unsafe_to_char())
   }
@@ -254,7 +254,7 @@ fn string_to_bytes_view(s : String) -> BytesView {
     fixed_array[i] = s[i].to_int().to_byte()
   }
   let bytes = Bytes::from_array(fixed_array[:])
-  bytes.op_as_view()
+  bytes[:]
 }
 
 ///|
@@ -322,7 +322,7 @@ async fn OAuth2HttpClient::post_internal(
   }
 
   // Convert response to our HttpResponse type
-  let response_headers : HttpHeaders = {}
+  let response_headers : HttpHeaders = Map([])
   response.headers.each(fn(key, value) { response_headers[key] = value })
 
   // Read body text
@@ -340,7 +340,7 @@ async fn OAuth2HttpClient::post_internal(
         100
       }
       println(
-        "  Body (first 100 chars): \{body_text[0:preview_len].to_string()}",
+        "  Body (first 100 chars): \{body_text[0:preview_len].to_owned()}",
       )
     }
   }
@@ -445,7 +445,7 @@ async fn OAuth2HttpClient::get_internal(
   }
 
   // Convert response to our HttpResponse type
-  let response_headers : HttpHeaders = {}
+  let response_headers : HttpHeaders = Map([])
   response.headers.each(fn(key, value) { response_headers[key] = value })
 
   // Read body text
@@ -463,7 +463,7 @@ async fn OAuth2HttpClient::get_internal(
         100
       }
       println(
-        "  Body (first 100 chars): \{body_text[0:preview_len].to_string()}",
+        "  Body (first 100 chars): \{body_text[0:preview_len].to_owned()}",
       )
     }
   }

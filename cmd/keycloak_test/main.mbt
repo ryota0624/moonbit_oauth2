@@ -120,7 +120,7 @@ async fn test_client_credentials(config : Config) -> Unit {
 
       let token_str = response.access_token().to_string()
       let token_preview = if token_str.length() > 50 {
-        token_str[0:50].to_string() + "..."
+        token_str[0:50].to_owned() + "..."
       } else {
         token_str
       }
@@ -202,7 +202,7 @@ async fn test_password_grant(config : Config) -> Unit {
 
       let token_str = response.access_token().to_string()
       let token_preview = if token_str.length() > 50 {
-        token_str[0:50].to_string() + "..."
+        token_str[0:50].to_owned() + "..."
       } else {
         token_str
       }
@@ -212,7 +212,7 @@ async fn test_password_grant(config : Config) -> Unit {
         Some(rt) => {
           let rt_str = rt.to_string()
           let rt_preview = if rt_str.length() > 50 {
-            rt_str[0:50].to_string() + "..."
+            rt_str[0:50].to_owned() + "..."
           } else {
             rt_str
           }
@@ -472,7 +472,7 @@ async fn main {
   }
 
   let secret_preview = if config.client_secret.length() > 10 {
-    config.client_secret[0:10].to_string() + "..."
+    config.client_secret[0:10].to_owned() + "..."
   } else {
     "***"
   }
